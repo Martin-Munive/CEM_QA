@@ -32,9 +32,9 @@ El repositorio esta en fase inicial de maquetacion y migracion de datos.
 - Banco privado existente: Microsoft Access, no incluido en este repositorio.
 - Dataset publico: solo ejemplos sinteticos o demostrativos.
 
-## Hook De Maquetacion Para Diseno De App
+## Hook De Revision Para Diseno De App
 
-Antes de iniciar diseno visual, frontend, backend, publicacion web o ruta mobile, el proyecto debe volver a pasar por `E-MAQUETACION` para decidir:
+Antes de iniciar diseno visual, frontend, backend, publicacion web o ruta mobile, el proyecto debe pasar por una revision formal de producto y arquitectura para decidir:
 
 - tecnologia frontend;
 - tecnologia backend;
@@ -105,7 +105,7 @@ Orden recomendado:
 2. migrar el Access privado hacia una SQLite privada local;
 3. crear un dataset demo sintetico;
 4. revisar el documento de texto con preguntas incompletas y pasarlas a staging `draft`;
-5. ejecutar `E-MAQUETACION` para decidir tecnologia, arquitectura y diseno de app;
+5. ejecutar revision de producto y arquitectura para decidir tecnologia y diseno de app;
 6. construir MVP segun las decisiones tomadas;
 7. publicar solo codigo, schema, demo y documentacion publicable.
 
