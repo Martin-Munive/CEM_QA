@@ -1,0 +1,50 @@
+# Obsidian local workspace state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# Obsidian installed plugin/theme bundles can be reinstalled from manifests
+.obsidian/plugins/
+.obsidian/themes/
+
+# Large source PDFs kept as external resources
+50_Resources/PDF_Library/
+
+# OS/editor metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.temp
+~$*
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# CEM Q&A private data and commercial assets.
+# These rules protect the future public GitHub repository.
+*.accdb
+*.mdb
+*.laccdb
+*.sqlite
+*.sqlite3
+*.db
+private/
+exports_private/
+migration_export/
+
+# Local private knowledge vault. Keep these locally unless a specific file is
+# reviewed and intentionally promoted to the public repository.
+00_Inbox/
+10_Daily_Notes/
+20_Projects/
+30_Areas/
+40_Knowledge_Base/
+50_Resources/
+60_Archive/
+90_System/
+OneNote/
+OneNote_Import/

@@ -1,0 +1,17 @@
+<svg width="1280" height="360" viewBox="0 0 1280 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">CEM Q&amp;A</title>
+  <desc id="desc">Banner for a health sciences question and answer learning platform.</desc>
+  <rect width="1280" height="360" fill="#0B1220"/>
+  <rect x="0" y="260" width="1280" height="100" fill="#123D4A"/>
+  <path d="M0 260C190 226 295 290 455 254C625 216 711 167 891 185C1039 200 1145 256 1280 232V360H0V260Z" fill="#1F7A7A" opacity="0.72"/>
+  <path d="M760 96H1140" stroke="#F6C85F" stroke-width="4" stroke-linecap="round"/>
+  <path d="M760 144H1048" stroke="#9BD4CB" stroke-width="4" stroke-linecap="round"/>
+  <path d="M760 192H1114" stroke="#E7EDF3" stroke-width="4" stroke-linecap="round" opacity="0.72"/>
+  <circle cx="186" cy="178" r="78" stroke="#9BD4CB" stroke-width="12"/>
+  <path d="M186 122V234" stroke="#E7EDF3" stroke-width="14" stroke-linecap="round"/>
+  <path d="M130 178H242" stroke="#E7EDF3" stroke-width="14" stroke-linecap="round"/>
+  <path d="M276 256C316 210 320 144 278 100" stroke="#F6C85F" stroke-width="10" stroke-linecap="round"/>
+  <text x="370" y="155" fill="#F8FAFC" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="74" font-weight="750">CEM Q&amp;A</text>
+  <text x="374" y="210" fill="#9BD4CB" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="28" font-weight="500">Sistema Integral de Formacion Clinica y Evaluacion Medica</text>
+  <text x="374" y="254" fill="#E7EDF3" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="24" font-weight="400">Centro de Estudios para profesionales de la salud - Preguntas y Respuestas</text>
+</svg>
