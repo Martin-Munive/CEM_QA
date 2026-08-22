@@ -23,9 +23,9 @@ La meta del producto es ofrecer una experiencia de entrenamiento seria, rapida y
 
 ## Estado Del Proyecto
 
-El repositorio esta en fase inicial de maquetacion y migracion de datos.
+El repositorio esta en fase de definicion de arquitectura y preparacion de producto. La migracion controlada del primer lote curado ya fue validada en la SQLite privada.
 
-- Producto: fase inicial de definicion, migracion de datos y preparacion publica.
+- Producto: definicion de arquitectura, maquetacion y preparacion publica.
 - Base de datos de migracion: SQLite.
 - Tecnologia de app: pendiente de decision formal.
 - Arquitectura de despliegue web/mobile: pendiente de decision formal.
@@ -59,6 +59,35 @@ flowchart LR
     G --> H[Dashboard de progreso]
 ```
 
+## Importacion Controlada
+
+El importador `scripts/import_curated_jsonl_to_sqlite.py` recibe lotes privados `import-ready.jsonl` y ofrece cuatro garantias operativas:
+
+- valida el lote completo antes de escribir;
+- crea un respaldo consistente con la API de backup de SQLite;
+- aplica todos los cambios en una sola transaccion;
+- permite repetir sin duplicar y revertir por `batch_id` mientras no existan intentos historicos.
+
+Simulacion sin cambios persistentes:
+
+```bash
+python scripts/import_curated_jsonl_to_sqlite.py \
+  --jsonl RUTA_PRIVADA/lote.import-ready.jsonl \
+  --sqlite-path RUTA_PRIVADA/cem_qa_private.sqlite \
+  --dry-run --json
+```
+
+Importacion persistente con respaldo automatico:
+
+```bash
+python scripts/import_curated_jsonl_to_sqlite.py \
+  --jsonl RUTA_PRIVADA/lote.import-ready.jsonl \
+  --sqlite-path RUTA_PRIVADA/cem_qa_private.sqlite \
+  --json
+```
+
+La opcion `--force` no forma parte del flujo normal: reemplazar preguntas con intentos o procedentes de otro lote requiere una migracion explicita y revisada.
+
 ## Modelo De Preguntas
 
 El modelo objetivo conserva la variabilidad del banco original:
@@ -91,6 +120,7 @@ Este repositorio no debe incluir el banco real ni los activos comerciales:
 - exportaciones privadas desde Access;
 - preguntas comerciales completas;
 - explicaciones curadas de valor comercial;
+- herramientas internas de curaduria y ventaja operativa;
 - fuentes protegidas, capturas o materiales sujetos a licencia;
 - datos de usuarios reales;
 - datos clinicos de pacientes.
@@ -102,12 +132,15 @@ El proyecto todavia no tiene una app ejecutable. La primera fase tecnica es cerr
 Orden recomendado:
 
 1. validar el schema SQLite en `schema/sqlite/001_initial_schema.sql`;
-2. migrar el Access privado hacia una SQLite privada local;
+2. migrar el Access privado hacia una SQLite privada local (completado para el lote inicial y el lote curado 001);
 3. crear un dataset demo sintetico;
-4. revisar el documento de texto con preguntas incompletas y pasarlas a staging `draft`;
-5. ejecutar revision de producto y arquitectura para decidir tecnologia y diseno de app;
-6. construir MVP segun las decisiones tomadas;
-7. publicar solo codigo, schema, demo y documentacion publicable.
+4. ejecutar controles internos privados para inventario, estado y gates del lote;
+5. revisar el documento de texto con preguntas incompletas y pasarlas a staging `draft`;
+6. completar curaduria hasta producir `<batch_id>.import-ready.jsonl` (completado para el lote 001);
+7. importar el lote curado mediante el flujo transaccional y reversible (completado para el lote 001);
+8. ejecutar revision de producto y arquitectura para decidir tecnologia y diseno de app;
+9. construir MVP segun las decisiones tomadas;
+10. publicar solo codigo, schema, demo y documentacion publicable.
 
 ## Licencia
 
